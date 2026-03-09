@@ -1,19 +1,16 @@
-name: Node System Info
+name: CI
 
-on: [push]
+on:
+  push:
+  pull_request:
 
 jobs:
-  run-script:
-    runs-on: ubuntu-latest
+  artifact-check:
+    runs-on: windows-latest
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: '18'
-
-      - name: Run Node.js Script
-        run: node scripts/system-info.js
+      - name: Run artifact check
+        run: scripts/check_artifact.cmd
